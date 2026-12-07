@@ -549,7 +549,15 @@
     setProjectFilter('all');
 
     if (skillBanner) {
-      skillBanner.textContent = activeSkill + ': ' + (SKILL_NOTES[activeSkill] || '');
+      skillBanner.innerHTML = '';
+      var noteSpan = document.createElement('span');
+      noteSpan.textContent = activeSkill + ': ' + (SKILL_NOTES[activeSkill] || '');
+      var jumpLink = document.createElement('a');
+      jumpLink.href = '#projects';
+      jumpLink.className = 'btn small-btn';
+      jumpLink.textContent = 'View matching projects ↓';
+      skillBanner.appendChild(noteSpan);
+      skillBanner.appendChild(jumpLink);
       skillBanner.hidden = false;
     }
     if (clearSkillBtn) clearSkillBtn.hidden = false;
@@ -625,6 +633,7 @@
         appendTermLine(
           'Available commands:\n' +
           '  whoami      - Short bio & current focus\n' +
+          '  about       - Education & how I build\n' +
           '  projects    - List built projects (use "open <name>" to inspect)\n' +
           '  skills      - Front end, back end & workflow stack\n' +
           '  education   - University & degree details\n' +
@@ -636,6 +645,9 @@
         break;
       case 'whoami':
         appendTermLine('Aaquib Shaikh — First-year BCA student in Pune, India. Learning full-stack web engineering by shipping real projects.', 'term-success');
+        break;
+      case 'about':
+        appendTermLine('First-year BCA student at Allana College (SOCMACS), Dr. P. A. Inamdar University, Pune. Focused on semantic HTML, responsive CSS, vanilla JS, and learning Node.js APIs.');
         break;
       case 'projects':
         appendTermLine(
@@ -740,9 +752,10 @@
   var selectedCmdIndex = 0;
 
   var COMMANDS = [
-    { label: 'Go to Projects', hint: 'Section', action: function () { location.hash = '#projects'; } },
+    { label: 'Go to Home', hint: 'Section', action: function () { location.hash = '#home'; } },
+    { label: 'Go to About Me', hint: 'Section', action: function () { location.hash = '#about'; } },
     { label: 'Go to Skills & Stack', hint: 'Section', action: function () { location.hash = '#skills'; } },
-    { label: 'Go to Learning & Education', hint: 'Section', action: function () { location.hash = '#learning'; } },
+    { label: 'Go to Projects', hint: 'Section', action: function () { location.hash = '#projects'; } },
     { label: 'Open Developer Terminal', hint: 'CLI', action: function () { location.hash = '#terminal'; if (termInput) setTimeout(function () { termInput.focus(); }, 250); } },
     { label: 'Go to Contact', hint: 'Section', action: function () { location.hash = '#contact'; } },
     { label: 'Inspect Project: PathBridge AI', hint: 'Case Study', action: function () { openProjectModal('pathbridge'); } },
@@ -889,28 +902,70 @@
 
   var composerForm = document.getElementById('message-composer');
   var composerFeedback = document.getElementById('composer-feedback');
+  var senderNameEl = document.getElementById('sender-name');
+  var senderEmailEl = document.getElementById('sender-email');
+  var senderTopicEl = document.getElementById('sender-topic');
+  var senderNoteEl = document.getElementById('sender-note');
+
+  function setFieldValidity(el, valid) {
+    if (!el) return;
+    if (valid) {
+      el.removeAttribute('aria-invalid');
+    } else {
+      el.setAttribute('aria-invalid', 'true');
+    }
+  }
+
+  [senderNameEl, senderEmailEl, senderNoteEl].forEach(function (field) {
+    if (!field) return;
+    field.addEventListener('input', function () {
+      field.removeAttribute('aria-invalid');
+      if (composerFeedback && composerFeedback.classList.contains('is-error')) {
+        composerFeedback.textContent = '';
+        composerFeedback.classList.remove('is-error');
+      }
+    });
+  });
 
   if (composerForm) {
     composerForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = document.getElementById('sender-name').value.trim();
-      var topic = document.getElementById('sender-topic').value;
-      var note = document.getElementById('sender-note').value.trim();
+      var name = senderNameEl ? senderNameEl.value.trim() : '';
+      var email = senderEmailEl ? senderEmailEl.value.trim() : '';
+      var topic = senderTopicEl ? senderTopicEl.value : 'General inquiry';
+      var note = senderNoteEl ? senderNoteEl.value.trim() : '';
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-      if (!name || !note) {
-        composerFeedback.textContent = 'Please fill in your name and a short message first.';
+      setFieldValidity(senderNameEl, Boolean(name));
+      setFieldValidity(senderEmailEl, emailOk);
+      setFieldValidity(senderNoteEl, note.length >= 10);
+
+      if (!name || !emailOk || note.length < 10) {
+        composerFeedback.className = 'composer-feedback is-error';
+        if (!name) {
+          composerFeedback.textContent = 'Please enter your name.';
+          if (senderNameEl) senderNameEl.focus();
+        } else if (!emailOk) {
+          composerFeedback.textContent = 'Please enter a valid email address.';
+          if (senderEmailEl) senderEmailEl.focus();
+        } else {
+          composerFeedback.textContent = 'Please write a message of at least 10 characters.';
+          if (senderNoteEl) senderNoteEl.focus();
+        }
         return;
       }
 
       var formatted =
-        'Hi Aaquib! My name is ' + name + '.\n' +
-        'Topic: ' + topic + '\n\n' +
+        'Hi Aaquib! My name is ' + name + ' (' + email + ').\n' +
+        'Inquiry: ' + topic + '\n\n' +
         note;
 
       copyText(formatted).then(function () {
-        composerFeedback.textContent = 'Formatted message copied! Paste it directly into a LinkedIn message.';
-        showToast('Message copied to clipboard');
+        composerFeedback.className = 'composer-feedback is-success';
+        composerFeedback.textContent = 'Message validated and copied! Paste it directly into LinkedIn or your outreach app.';
+        showToast('Formatted message copied to clipboard');
       }).catch(function () {
+        composerFeedback.className = 'composer-feedback is-error';
         composerFeedback.textContent = 'Could not access clipboard automatically—please copy manually.';
       });
     });

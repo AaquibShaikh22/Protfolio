@@ -29,15 +29,16 @@
   <!-- Sticky Navigation Header -->
   <header class="site-header">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top-anchor" aria-label="Aaquib Shaikh home">
+      <a class="brand" href="#home" aria-label="Aaquib Shaikh home">
         <span class="brand-badge" aria-hidden="true">AS</span>
         <span class="brand-text">aaquib<span class="accent-dot">.</span>dev</span>
       </a>
 
       <nav id="primary-nav" aria-label="Main navigation">
-        <a href="#projects">Projects</a>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
         <a href="#skills">Skills</a>
-        <a href="#learning">Learning</a>
+        <a href="#projects">Projects</a>
         <a href="#terminal">Terminal</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -70,15 +71,15 @@
 
   <main id="main-content">
     <div id="top-anchor" class="wrap">
-      <!-- Hero Section -->
-      <section class="hero reveal">
+      <!-- Home / Hero Section -->
+      <section id="home" class="hero reveal" aria-labelledby="hero-heading">
         <div class="intro">
           <div class="status-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
             <span>BCA Year 1 · Pune, India · Building on the web</span>
           </div>
 
-          <h1><span>Aaquib</span><span>Shaikh</span></h1>
+          <h1 id="hero-heading"><span>Aaquib</span><span>Shaikh</span></h1>
 
           <p class="role">
             First-year BCA student, becoming a
@@ -130,11 +131,199 @@
         </figure>
       </section>
 
+      <!-- About Me Section -->
+      <section id="about" class="section-block reveal" aria-labelledby="about-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / ABOUT ME</p>
+            <h2 id="about-heading">About Me</h2>
+            <p class="section-sub">I’m a first-year Bachelor of Computer Applications student at Allana College (SOCMACS), Dr. P. A. Inamdar University in Pune. I learn best by shipping practical builds—turning web fundamentals into responsive interfaces, interactive games, and client-server apps.</p>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="info-panel">
+            <h3>How I Build</h3>
+            <p>I focus on clean semantic HTML, maintainable CSS layouts with Flexbox and Grid, and accessible vanilla JavaScript before reaching for heavy abstractions. Every project teaches me how structure, design, and logic work together.</p>
+            <ul class="chips">
+              <li>Semantic HTML</li>
+              <li>Responsive CSS</li>
+              <li>Vanilla JavaScript</li>
+              <li>Accessibility</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
+          </div>
+          <div class="info-panel">
+            <h3>Education &amp; Next Focus</h3>
+            <p><strong>Bachelor of Computer Applications (First Year)</strong> at Allana College (SOCMACS), Dr. P. A. Inamdar University, Pune.</p>
+            <h3 class="sub-heading">Currently Exploring</h3>
+            <p>Backend engineering with Node.js, REST API design, and connecting responsive front ends to real databases.</p>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-wrap">
+            <table class="profile-table">
+              <caption>Education, Core Stack &amp; Availability Snapshot</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Area</th>
+                  <th scope="col">Details</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Degree</th>
+                  <td>Bachelor of Computer Applications (BCA — Year 1)</td>
+                  <td><span class="table-badge active">In Progress</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">University</th>
+                  <td>Allana College (SOCMACS), Dr. P. A. Inamdar University, Pune</td>
+                  <td><span class="table-badge">2025 – Present</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Front-End Craft</th>
+                  <td>Semantic HTML5, CSS Grid &amp; Flexbox, Responsive Design, DOM APIs</td>
+                  <td><span class="table-badge done">Daily Practice</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Back-End Path</th>
+                  <td>Node.js HTTP routing, JSON APIs &amp; Full-Stack Data Flow</td>
+                  <td><span class="table-badge active">Exploring</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Collaboration</th>
+                  <td>Hackathons, Web Projects, Open-Source &amp; Junior Internships</td>
+                  <td><span class="table-badge done">Open</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills & Tech Cross-Reference Section -->
+      <section id="skills" class="section-block reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 / CAPABILITIES</p>
+            <h2>Skills &amp; Stack</h2>
+            <p class="section-sub">The tools I use to build for the web and the areas I’m exploring next. Click any skill chip below to see where I’ve applied it.</p>
+          </div>
+          <button id="clear-skill-filter" class="btn small-btn" type="button" hidden>Clear highlight</button>
+        </div>
+
+        <div class="skills">
+          <article class="skill-card">
+            <div class="skill-head">
+              <p class="skill-label">01 / WEB FOUNDATIONS</p>
+              <span class="skill-status done">Core</span>
+            </div>
+            <h3>Front end</h3>
+            <p>Creating semantic page structure, responsive layouts, and interactive browser behavior.</p>
+            <div class="skill-meter" aria-label="Focus level: primary">
+              <div class="meter-track"><span style="--meter-width: 82%"></span></div>
+              <small>Active daily</small>
+            </div>
+            <ul class="chips interactive-chips">
+              <li><button type="button" class="chip-btn" data-skill="HTML">HTML</button></li>
+              <li><button type="button" class="chip-btn" data-skill="CSS">CSS</button></li>
+              <li><button type="button" class="chip-btn" data-skill="JavaScript">JavaScript</button></li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-head">
+              <p class="skill-label">02 / CURRENTLY LEARNING</p>
+              <span class="skill-status active">Learning</span>
+            </div>
+            <h3>Back end</h3>
+            <p>Learning how servers handle HTTP requests, structure routes, and connect applications to data.</p>
+            <div class="skill-meter" aria-label="Focus level: growing">
+              <div class="meter-track"><span style="--meter-width: 48%"></span></div>
+              <small>Current focus</small>
+            </div>
+            <ul class="chips interactive-chips">
+              <li><button type="button" class="chip-btn" data-skill="Node.js">Node.js</button></li>
+              <li><button type="button" class="chip-btn" data-skill="Servers & APIs">Servers &amp; APIs</button></li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-head">
+              <p class="skill-label">03 / WORKFLOW</p>
+              <span class="skill-status done">Daily</span>
+            </div>
+            <h3>Developer tools</h3>
+            <p>Tracking changes to my code, managing branches, and sharing projects cleanly as I build.</p>
+            <div class="skill-meter" aria-label="Focus level: workflow">
+              <div class="meter-track"><span style="--meter-width: 72%"></span></div>
+              <small>Version control</small>
+            </div>
+            <ul class="chips interactive-chips">
+              <li><button type="button" class="chip-btn" data-skill="Git">Git</button></li>
+              <li><button type="button" class="chip-btn" data-skill="GitHub">GitHub</button></li>
+            </ul>
+          </article>
+        </div>
+
+        <div id="skill-detail-banner" class="skill-banner" aria-live="polite" hidden></div>
+
+        <!-- Learning Path Timeline -->
+        <div class="roadmap-box">
+          <div class="roadmap-head">
+            <div>
+              <h3 class="pathtitle">My learning path</h3>
+              <p class="muted">Step-by-step progression from web fundamentals toward full-stack engineering.</p>
+            </div>
+            <div class="roadmap-progress" aria-label="Roadmap progress: 5 of 6 milestones reached">
+              <span class="mono-label">5 / 6 MILESTONES</span>
+              <div class="roadmap-bar"><span style="--meter-width: 83%"></span></div>
+            </div>
+          </div>
+
+          <ol class="path">
+            <li class="done">
+              <span class="step-badge">Done</span>
+              <strong>How the internet works</strong>
+              <span>DNS, HTTP, clients &amp; servers — the base for everything on the web</span>
+            </li>
+            <li class="done">
+              <span class="step-badge">Done</span>
+              <strong>HTML</strong>
+              <span>Semantic structure, accessibility, and clean content hierarchy</span>
+            </li>
+            <li class="done">
+              <span class="step-badge">Done</span>
+              <strong>CSS</strong>
+              <span>Grid, Flexbox, custom properties, colour systems, and responsive design</span>
+            </li>
+            <li class="done">
+              <span class="step-badge">Done</span>
+              <strong>Git &amp; GitHub</strong>
+              <span>Version control, commits, and publishing source repositories</span>
+            </li>
+            <li class="done">
+              <span class="step-badge">Done</span>
+              <strong>JavaScript &amp; the DOM</strong>
+              <span>Making pages interactive with events, state, and browser APIs</span>
+            </li>
+            <li class="next">
+              <span class="step-badge next-badge">Up next</span>
+              <strong>Node.js and back end</strong>
+              <span>Building servers, REST APIs, and connecting front ends to databases</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <!-- Projects Section -->
       <section id="projects" class="section-block reveal">
         <div class="section-head">
           <div>
-            <p class="eyebrow">01 / SELECTED WORK</p>
+            <p class="eyebrow">03 / SELECTED WORK</p>
             <h2>Projects</h2>
             <p class="section-sub">Real web builds focused on structure, interactivity, and understanding how front end meets back end. Click any project to inspect its architecture &amp; interactive preview.</p>
           </div>
@@ -240,146 +429,6 @@
         </div>
       </section>
 
-      <!-- Skills & Tech Cross-Reference Section -->
-      <section id="skills" class="section-block reveal">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">02 / CAPABILITIES</p>
-            <h2>Skills &amp; Stack</h2>
-            <p class="section-sub">The tools I use to build for the web and the areas I’m exploring next. Click any skill chip below to see where I’ve applied it.</p>
-          </div>
-          <button id="clear-skill-filter" class="btn small-btn" type="button" hidden>Clear highlight</button>
-        </div>
-
-        <div class="skills">
-          <article class="skill-card">
-            <div class="skill-head">
-              <p class="skill-label">01 / WEB FOUNDATIONS</p>
-              <span class="skill-status done">Core</span>
-            </div>
-            <h3>Front end</h3>
-            <p>Creating semantic page structure, responsive layouts, and interactive browser behavior.</p>
-            <div class="skill-meter" aria-label="Focus level: primary">
-              <div class="meter-track"><span style="width: 82%"></span></div>
-              <small>Active daily</small>
-            </div>
-            <ul class="chips interactive-chips">
-              <li><button type="button" class="chip-btn" data-skill="HTML">HTML</button></li>
-              <li><button type="button" class="chip-btn" data-skill="CSS">CSS</button></li>
-              <li><button type="button" class="chip-btn" data-skill="JavaScript">JavaScript</button></li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <div class="skill-head">
-              <p class="skill-label">02 / CURRENTLY LEARNING</p>
-              <span class="skill-status active">Learning</span>
-            </div>
-            <h3>Back end</h3>
-            <p>Learning how servers handle HTTP requests, structure routes, and connect applications to data.</p>
-            <div class="skill-meter" aria-label="Focus level: growing">
-              <div class="meter-track"><span style="width: 48%"></span></div>
-              <small>Current focus</small>
-            </div>
-            <ul class="chips interactive-chips">
-              <li><button type="button" class="chip-btn" data-skill="Node.js">Node.js</button></li>
-              <li><button type="button" class="chip-btn" data-skill="Servers & APIs">Servers &amp; APIs</button></li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <div class="skill-head">
-              <p class="skill-label">03 / WORKFLOW</p>
-              <span class="skill-status done">Daily</span>
-            </div>
-            <h3>Developer tools</h3>
-            <p>Tracking changes to my code, managing branches, and sharing projects cleanly as I build.</p>
-            <div class="skill-meter" aria-label="Focus level: workflow">
-              <div class="meter-track"><span style="width: 72%"></span></div>
-              <small>Version control</small>
-            </div>
-            <ul class="chips interactive-chips">
-              <li><button type="button" class="chip-btn" data-skill="Git">Git</button></li>
-              <li><button type="button" class="chip-btn" data-skill="GitHub">GitHub</button></li>
-            </ul>
-          </article>
-        </div>
-
-        <div id="skill-detail-banner" class="skill-banner" aria-live="polite" hidden></div>
-
-        <!-- Learning Path Timeline -->
-        <div class="roadmap-box">
-          <div class="roadmap-head">
-            <div>
-              <h3 class="pathtitle">My learning path</h3>
-              <p class="muted">Step-by-step progression from web fundamentals toward full-stack engineering.</p>
-            </div>
-            <div class="roadmap-progress" aria-label="Roadmap progress: 5 of 6 milestones reached">
-              <span class="mono-label">5 / 6 MILESTONES</span>
-              <div class="roadmap-bar"><span style="width: 83%"></span></div>
-            </div>
-          </div>
-
-          <ol class="path">
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>How the internet works</strong>
-              <span>DNS, HTTP, clients &amp; servers — the base for everything on the web</span>
-            </li>
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>HTML</strong>
-              <span>Semantic structure, accessibility, and clean content hierarchy</span>
-            </li>
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>CSS</strong>
-              <span>Grid, Flexbox, custom properties, colour systems, and responsive design</span>
-            </li>
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>Git &amp; GitHub</strong>
-              <span>Version control, commits, and publishing source repositories</span>
-            </li>
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>JavaScript &amp; the DOM</strong>
-              <span>Making pages interactive with events, state, and browser APIs</span>
-            </li>
-            <li class="next">
-              <span class="step-badge next-badge">Up next</span>
-              <strong>Node.js and back end</strong>
-              <span>Building servers, REST APIs, and connecting front ends to databases</span>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- Education & Learning Goals -->
-      <section id="learning" class="section-block reveal">
-        <p class="eyebrow">03 / EDUCATION &amp; FOCUS</p>
-        <h2>What I’m learning</h2>
-        <div class="two">
-          <div class="info-panel">
-            <h3>Now</h3>
-            <p>Strengthening web development fundamentals: how the internet works, semantic HTML, modern CSS, Git and GitHub, JavaScript, and DOM manipulation.</p>
-            <ul class="chips">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-              <li>DOM</li>
-              <li>Git &amp; GitHub</li>
-            </ul>
-          </div>
-          <div class="info-panel">
-            <h3>Studying</h3>
-            <p><strong>Bachelor of Computer Applications (First Year)</strong> at Allana College (SOCMACS), Dr. P. A. Inamdar University, Pune.</p>
-            <h3 class="sub-heading">Next</h3>
-            <p>Backend development with Node.js, API design, and building bigger projects end to end.</p>
-          </div>
-        </div>
-      </section>
-
       <!-- Interactive Terminal Section -->
       <section id="terminal" class="section-block reveal">
         <div class="section-head">
@@ -419,68 +468,80 @@
         </div>
       </section>
 
+      <!-- Contact Section -->
+      <section id="contact" class="section-block reveal" aria-labelledby="contact-heading">
+        <p class="eyebrow">05 / GET IN TOUCH</p>
+        <h2 id="contact-heading">Let’s connect</h2>
+        <div class="contact-grid">
+          <div class="contact-links">
+            <p class="lede-small">Looking for a motivated first-year developer for an internship, hackathon team, or web build? Reach out via the form or connect directly below.</p>
+
+            <div class="link-cards">
+              <div class="link-card">
+                <div>
+                  <span class="mono-label">GITHUB</span>
+                  <a href="https://github.com/AaquibShaikh22" target="_blank" rel="noopener noreferrer"><strong>github.com/AaquibShaikh22</strong></a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="https://github.com/AaquibShaikh22" aria-label="Copy GitHub URL">Copy</button>
+              </div>
+
+              <div class="link-card">
+                <div>
+                  <span class="mono-label">LINKEDIN</span>
+                  <a href="https://www.linkedin.com/in/AaquibShaikh22" target="_blank" rel="noopener noreferrer"><strong>linkedin.com/in/AaquibShaikh22</strong></a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="https://www.linkedin.com/in/AaquibShaikh22" aria-label="Copy LinkedIn URL">Copy</button>
+              </div>
+            </div>
+
+            <p class="muted location-line">Based in Pune, India · First-year BCA Student · Open to learning &amp; collaborations</p>
+          </div>
+
+          <!-- Contact Form -->
+          <form id="message-composer" class="composer-card" novalidate aria-label="Contact form">
+            <h3>Send a message</h3>
+            <p class="muted">Fill out the form below to format and copy an intro message ready for LinkedIn or your outreach channel.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="sender-name">Your name <span aria-hidden="true">*</span></label>
+                <input id="sender-name" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required>
+              </div>
+              <div class="field">
+                <label for="sender-email">Email address <span aria-hidden="true">*</span></label>
+                <input id="sender-email" name="email" type="email" autocomplete="email" placeholder="e.g. priya@company.com" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sender-topic">Inquiry type</label>
+              <select id="sender-topic" name="topic">
+                <option value="Recruiter / Internship opportunity">Recruiter / Internship opportunity</option>
+                <option value="Client / Freelance web project">Client / Freelance web project</option>
+                <option value="Project collaboration">Project collaboration</option>
+                <option value="Hackathon team">Hackathon team</option>
+                <option value="Just saying hello">Just saying hello</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sender-note">Message <span aria-hidden="true">*</span></label>
+              <textarea id="sender-note" name="note" rows="4" placeholder="Share role details, project scope, or what you'd like to collaborate on..." required minlength="10"></textarea>
+            </div>
+
+            <div class="composer-actions">
+              <button type="submit" class="btn main">Send &amp; copy message</button>
+              <a class="btn" href="https://www.linkedin.com/in/AaquibShaikh22" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
+            </div>
+            <p id="composer-feedback" class="composer-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </div>
   </main>
 
-  <!-- Contact Section -->
-  <footer id="contact" class="site-footer">
-    <div class="wrap section-block reveal">
-      <p class="eyebrow">05 / GET IN TOUCH</p>
-      <h2>Let’s connect</h2>
-      <div class="contact-grid">
-        <div class="contact-links">
-          <p class="lede-small">Want to see the code behind these projects, collaborate on a hackathon build, or connect?</p>
-
-          <div class="link-cards">
-            <div class="link-card">
-              <div>
-                <span class="mono-label">GITHUB</span>
-                <a href="https://github.com/AaquibShaikh22" target="_blank" rel="noopener noreferrer"><strong>github.com/AaquibShaikh22</strong></a>
-              </div>
-              <button type="button" class="copy-btn" data-copy="https://github.com/AaquibShaikh22" aria-label="Copy GitHub URL">Copy</button>
-            </div>
-
-            <div class="link-card">
-              <div>
-                <span class="mono-label">LINKEDIN</span>
-                <a href="https://www.linkedin.com/in/AaquibShaikh22" target="_blank" rel="noopener noreferrer"><strong>linkedin.com/in/AaquibShaikh22</strong></a>
-              </div>
-              <button type="button" class="copy-btn" data-copy="https://www.linkedin.com/in/AaquibShaikh22" aria-label="Copy LinkedIn URL">Copy</button>
-            </div>
-          </div>
-
-          <p class="muted location-line">Based in Pune, India · First-year BCA Student</p>
-        </div>
-
-        <!-- Client-Side Message Formatter (honest static-site composer) -->
-        <form id="message-composer" class="composer-card" novalidate>
-          <h3>Quick intro builder</h3>
-          <p class="muted">Compose a quick message and copy it ready for LinkedIn.</p>
-          <div class="field">
-            <label for="sender-name">Your name</label>
-            <input id="sender-name" name="name" type="text" placeholder="e.g. Priya Sharma" required>
-          </div>
-          <div class="field">
-            <label for="sender-topic">Topic</label>
-            <select id="sender-topic" name="topic">
-              <option value="Project collaboration">Project collaboration</option>
-              <option value="Hackathon team">Hackathon team</option>
-              <option value="Internship / learning opportunity">Internship / learning opportunity</option>
-              <option value="Just saying hello">Just saying hello</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="sender-note">Message</label>
-            <textarea id="sender-note" name="note" rows="3" placeholder="Tell me what you're building or want to chat about..." required></textarea>
-          </div>
-          <div class="composer-actions">
-            <button type="submit" class="btn main">Copy formatted message</button>
-            <a class="btn" href="https://www.linkedin.com/in/AaquibShaikh22" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
-          </div>
-          <p id="composer-feedback" class="composer-feedback" aria-live="polite"></p>
-        </form>
-      </div>
-
+  <footer class="site-footer">
+    <div class="wrap">
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> Aaquib Shaikh · Built with HTML, CSS &amp; JavaScript</span>
         <span class="muted">Press <kbd id="footer-kbd">Ctrl K</kbd> anytime to navigate</span>

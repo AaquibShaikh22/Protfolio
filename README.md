@@ -6,7 +6,8 @@ A responsive personal portfolio showcasing my projects, technical skills, learni
 
 ## Features
 
-- Responsive, accessible single-page layout
+- Responsive, accessible single-page layout (`Home`, `About Me`, `Skills`, `Projects`, `Terminal`, and `Contact`)
+- Semantic HTML5 structure, responsive snapshot table, and validated contact form
 - Automatic light/dark theme with manual theme switching
 - Sticky navigation and active-section highlighting
 - Scroll progress indicator and back-to-top control
@@ -42,7 +43,7 @@ site/
 |-- script.js        # Interactions and dynamic UI behavior
 |-- portrait.jpg     # Portfolio portrait
 |-- bg-backdrop.jpg  # Background image
-`-- ReadME.md        # Project documentation
+`-- README.md        # Project documentation
 ```
 
 ## Run Locally
