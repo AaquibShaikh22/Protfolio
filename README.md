@@ -1,7 +1,7 @@
 # Aaquib Shaikh — Software Engineering Portfolio
 
 A responsive personal portfolio showcasing my projects, technical skills, learning path, and education. The site is built with semantic HTML, modern CSS, and vanilla JavaScript without a framework or build step.
-
+ 
 **Live repository:** [AaquibShaikh22](https://github.com/AaquibShaikh22)
 
 ## Features
