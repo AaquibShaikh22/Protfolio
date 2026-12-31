@@ -394,6 +394,27 @@
         container.appendChild(controls);
         container.appendChild(output);
       }
+    },
+    ledgerflow: {
+      title: 'LedgerFlow Expense Tracker',
+      tag: 'Interactive personal finance dashboard',
+      stack: ['HTML', 'CSS', 'JavaScript', 'Node.js'],
+      goal: 'Give users a fast, validated daily expense tracker with Local Storage persistence, category-wise analytics, and real Fetch API integration.',
+      learned: 'Built with ES6 modules, DOM manipulation, input validation, async/await Fetch calls with HTTP status handling, and an optional Node.js REST server.',
+      demoTitle: 'Launch Full Interactive Application',
+      demoDescription: 'Open the live LedgerFlow Expense Tracker to add, edit, delete, filter, and sync expenses:',
+      renderDemo: function (container) {
+        var actions = document.createElement('div');
+        actions.className = 'demo-controls';
+
+        var launchLink = document.createElement('a');
+        launchLink.href = 'expense-tracker/index.html';
+        launchLink.className = 'btn main small-btn';
+        launchLink.textContent = 'Open LedgerFlow App →';
+
+        actions.appendChild(launchLink);
+        container.appendChild(actions);
+      }
     }
   };
 
@@ -478,48 +499,16 @@
     });
   }
 
-  document.querySelectorAll('.card[data-project]').forEach(function (card) {
-    card.addEventListener('click', function () {
-      openProjectModal(card.getAttribute('data-project'));
-    });
-  });
-
-  // =========================================================================
-  // Project Technology Filter Tabs
-  // =========================================================================
-  var filterButtons = document.querySelectorAll('.filter-btn');
-  var projectCards = document.querySelectorAll('#project-grid .card');
-
-  function setProjectFilter(filter) {
-    filterButtons.forEach(function (b) {
-      var active = b.getAttribute('data-filter') === filter;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-selected', String(active));
-    });
-
-    projectCards.forEach(function (card) {
-      var techs = (card.getAttribute('data-tech') || '').split(',');
-      var matches = filter === 'all' || techs.indexOf(filter) !== -1;
-      card.classList.toggle('is-hidden', !matches);
-    });
-  }
-
-  filterButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (activeSkill) applySkillHighlight(null);
-      setProjectFilter(btn.getAttribute('data-filter'));
-    });
-  });
 
   // =========================================================================
   // Interactive Skills Cross-Referencer
   // =========================================================================
   var SKILL_NOTES = {
-    'HTML': 'Used across all 3 projects (PathBridge AI, Bean & Bloom, Human Firewall) for semantic structure and accessible landmarks.',
-    'CSS': 'Used across all 3 projects for responsive Grid/Flexbox layouts, custom themes, and consistent component styling.',
-    'JavaScript': 'Used in PathBridge AI and Human Firewall for DOM state, interactive gameplay, and client-server communication.',
-    'Node.js': 'Powers the backend server in PathBridge AI—handling requests and serving student opportunity data.',
-    'Servers & APIs': 'Currently exploring HTTP routing, REST endpoints, and full-stack data flow following PathBridge AI.',
+    'HTML': 'Used across all 4 projects (PathBridge AI, Bean & Bloom, Human Firewall, LedgerFlow) for semantic structure and accessible landmarks.',
+    'CSS': 'Used across all 4 projects for responsive Grid/Flexbox layouts, custom themes, and consistent component styling.',
+    'JavaScript': 'Used in PathBridge AI, Human Firewall, and LedgerFlow for DOM state, ES modules, Fetch APIs, and Local Storage.',
+    'Node.js': 'Powers the backend server in PathBridge AI and the optional local REST API in LedgerFlow.',
+    'Servers & APIs': 'Applied in PathBridge AI and LedgerFlow using HTTP methods (GET, POST, PUT, DELETE), JSON, and status code handling.',
     'Git': 'Used daily to track commits, branch features, and keep project history clean.',
     'GitHub': 'Used to host repositories and share builds publicly at github.com/AaquibShaikh22.'
   };
@@ -624,7 +613,9 @@
       beanbloom: 'beanbloom',
       bean: 'beanbloom',
       firewall: 'firewall',
-      human: 'firewall'
+      human: 'firewall',
+      ledgerflow: 'ledgerflow',
+      expense: 'ledgerflow'
     };
     var target;
 
@@ -654,7 +645,8 @@
           '1. PathBridge AI   [HTML, CSS, JS, Node.js] — Student opportunity platform (Hackathon)\n' +
           '2. Bean & Bloom    [HTML, CSS]              — Multi-page coffee shop website\n' +
           '3. Human Firewall  [HTML, CSS, JS]          — Cybersecurity awareness game\n' +
-          'Tip: type "open pathbridge", "open beanbloom", or "open firewall" to launch its case study.'
+          '4. LedgerFlow      [HTML, CSS, JS, Node.js] — Interactive Expense Tracker\n' +
+          'Tip: type "open pathbridge", "open beanbloom", "open firewall", or "open ledgerflow".'
         );
         break;
       case 'open':
@@ -663,7 +655,7 @@
           appendTermLine('Opening ' + PROJECTS[target].title + ' case study...', 'term-success');
           openProjectModal(target);
         } else {
-          appendTermLine('Usage: open pathbridge | open beanbloom | open firewall');
+          appendTermLine('Usage: open pathbridge | open beanbloom | open firewall | open ledgerflow');
         }
         break;
       case 'skills':
@@ -760,7 +752,8 @@
     { label: 'Go to Contact', hint: 'Section', action: function () { location.hash = '#contact'; } },
     { label: 'Inspect Project: PathBridge AI', hint: 'Case Study', action: function () { openProjectModal('pathbridge'); } },
     { label: 'Inspect Project: Bean & Bloom', hint: 'Case Study', action: function () { openProjectModal('beanbloom'); } },
-    { label: 'Play Mini-Demo: Human Firewall', hint: 'Interactive', action: function () { openProjectModal('firewall'); } },
+    { label: 'Inspect Project: Human Firewall', hint: 'Interactive', action: function () { openProjectModal('firewall'); } },
+    { label: 'Launch App: LedgerFlow Expense Tracker', hint: 'Live App', action: function () { window.location.href = 'expense-tracker/index.html'; } },
     { label: 'Toggle Dark / Light Theme', hint: 'Appearance', action: toggleTheme },
     { label: 'Copy GitHub URL', hint: 'Clipboard', action: function () { copyText('https://github.com/AaquibShaikh22').then(function () { showToast('GitHub URL copied!'); }); } },
     { label: 'Copy LinkedIn URL', hint: 'Clipboard', action: function () { copyText('https://www.linkedin.com/in/AaquibShaikh22').then(function () { showToast('LinkedIn URL copied!'); }); } }
@@ -900,74 +893,4 @@
     });
   });
 
-  var composerForm = document.getElementById('message-composer');
-  var composerFeedback = document.getElementById('composer-feedback');
-  var senderNameEl = document.getElementById('sender-name');
-  var senderEmailEl = document.getElementById('sender-email');
-  var senderTopicEl = document.getElementById('sender-topic');
-  var senderNoteEl = document.getElementById('sender-note');
-
-  function setFieldValidity(el, valid) {
-    if (!el) return;
-    if (valid) {
-      el.removeAttribute('aria-invalid');
-    } else {
-      el.setAttribute('aria-invalid', 'true');
-    }
-  }
-
-  [senderNameEl, senderEmailEl, senderNoteEl].forEach(function (field) {
-    if (!field) return;
-    field.addEventListener('input', function () {
-      field.removeAttribute('aria-invalid');
-      if (composerFeedback && composerFeedback.classList.contains('is-error')) {
-        composerFeedback.textContent = '';
-        composerFeedback.classList.remove('is-error');
-      }
-    });
-  });
-
-  if (composerForm) {
-    composerForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = senderNameEl ? senderNameEl.value.trim() : '';
-      var email = senderEmailEl ? senderEmailEl.value.trim() : '';
-      var topic = senderTopicEl ? senderTopicEl.value : 'General inquiry';
-      var note = senderNoteEl ? senderNoteEl.value.trim() : '';
-      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-      setFieldValidity(senderNameEl, Boolean(name));
-      setFieldValidity(senderEmailEl, emailOk);
-      setFieldValidity(senderNoteEl, note.length >= 10);
-
-      if (!name || !emailOk || note.length < 10) {
-        composerFeedback.className = 'composer-feedback is-error';
-        if (!name) {
-          composerFeedback.textContent = 'Please enter your name.';
-          if (senderNameEl) senderNameEl.focus();
-        } else if (!emailOk) {
-          composerFeedback.textContent = 'Please enter a valid email address.';
-          if (senderEmailEl) senderEmailEl.focus();
-        } else {
-          composerFeedback.textContent = 'Please write a message of at least 10 characters.';
-          if (senderNoteEl) senderNoteEl.focus();
-        }
-        return;
-      }
-
-      var formatted =
-        'Hi Aaquib! My name is ' + name + ' (' + email + ').\n' +
-        'Inquiry: ' + topic + '\n\n' +
-        note;
-
-      copyText(formatted).then(function () {
-        composerFeedback.className = 'composer-feedback is-success';
-        composerFeedback.textContent = 'Message validated and copied! Paste it directly into LinkedIn or your outreach app.';
-        showToast('Formatted message copied to clipboard');
-      }).catch(function () {
-        composerFeedback.className = 'composer-feedback is-error';
-        composerFeedback.textContent = 'Could not access clipboard automatically—please copy manually.';
-      });
-    });
-  }
 })();

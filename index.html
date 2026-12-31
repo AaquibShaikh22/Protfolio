@@ -39,20 +39,10 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#terminal">Terminal</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button id="cmd-trigger" class="icon-btn cmd-btn" type="button" aria-label="Open command palette (Ctrl+K)" aria-haspopup="dialog">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <span>Search</span>
-          <kbd id="cmd-kbd">Ctrl K</kbd>
-        </button>
-
         <button id="theme" class="icon-btn" type="button" aria-label="Switch theme">
           <span class="theme-icon" aria-hidden="true"></span>
           <span class="theme-label">Light</span>
@@ -100,14 +90,13 @@
             </a>
             <a class="btn" href="https://github.com/AaquibShaikh22" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="btn" href="https://www.linkedin.com/in/AaquibShaikh22" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <button class="btn ghost" type="button" id="open-terminal-jump">Launch CLI</button>
           </div>
 
           <!-- Authentic Quick-Glance Snapshot -->
           <dl class="hero-metrics" aria-label="Portfolio highlights">
             <div class="metric-item">
               <dt>Projects Built</dt>
-              <dd>03</dd>
+              <dd>04</dd>
             </div>
             <div class="metric-item">
               <dt>Current Focus</dt>
@@ -161,47 +150,6 @@
           </div>
         </div>
 
-        <div class="table-card">
-          <div class="table-wrap">
-            <table class="profile-table">
-              <caption>Education, Core Stack &amp; Availability Snapshot</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Area</th>
-                  <th scope="col">Details</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Degree</th>
-                  <td>Bachelor of Computer Applications (BCA — Year 1)</td>
-                  <td><span class="table-badge active">In Progress</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">University</th>
-                  <td>Allana College (SOCMACS), Dr. P. A. Inamdar University, Pune</td>
-                  <td><span class="table-badge">2025 – Present</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Front-End Craft</th>
-                  <td>Semantic HTML5, CSS Grid &amp; Flexbox, Responsive Design, DOM APIs</td>
-                  <td><span class="table-badge done">Daily Practice</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Back-End Path</th>
-                  <td>Node.js HTTP routing, JSON APIs &amp; Full-Stack Data Flow</td>
-                  <td><span class="table-badge active">Exploring</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Collaboration</th>
-                  <td>Hackathons, Web Projects, Open-Source &amp; Junior Internships</td>
-                  <td><span class="table-badge done">Open</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </section>
 
       <!-- Skills & Tech Cross-Reference Section -->
@@ -271,52 +219,6 @@
 
         <div id="skill-detail-banner" class="skill-banner" aria-live="polite" hidden></div>
 
-        <!-- Learning Path Timeline -->
-        <div class="roadmap-box">
-          <div class="roadmap-head">
-            <div>
-              <h3 class="pathtitle">My learning path</h3>
-              <p class="muted">Step-by-step progression from web fundamentals toward full-stack engineering.</p>
-            </div>
-            <div class="roadmap-progress" aria-label="Roadmap progress: 5 of 6 milestones reached">
-              <span class="mono-label">5 / 6 MILESTONES</span>
-              <div class="roadmap-bar"><span style="--meter-width: 83%"></span></div>
-            </div>
-          </div>
-
-          <ol class="path">
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>How the internet works</strong>
-              <span>DNS, HTTP, clients &amp; servers — the base for everything on the web</span>
-            </li>
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>HTML</strong>
-              <span>Semantic structure, accessibility, and clean content hierarchy</span>
-            </li>
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>CSS</strong>
-              <span>Grid, Flexbox, custom properties, colour systems, and responsive design</span>
-            </li>
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>Git &amp; GitHub</strong>
-              <span>Version control, commits, and publishing source repositories</span>
-            </li>
-            <li class="done">
-              <span class="step-badge">Done</span>
-              <strong>JavaScript &amp; the DOM</strong>
-              <span>Making pages interactive with events, state, and browser APIs</span>
-            </li>
-            <li class="next">
-              <span class="step-badge next-badge">Up next</span>
-              <strong>Node.js and back end</strong>
-              <span>Building servers, REST APIs, and connecting front ends to databases</span>
-            </li>
-          </ol>
-        </div>
       </section>
 
       <!-- Projects Section -->
@@ -325,146 +227,41 @@
           <div>
             <p class="eyebrow">03 / SELECTED WORK</p>
             <h2>Projects</h2>
-            <p class="section-sub">Real web builds focused on structure, interactivity, and understanding how front end meets back end. Click any project to inspect its architecture &amp; interactive preview.</p>
-          </div>
-
-          <div class="filter-bar" role="tablist" aria-label="Filter projects by technology">
-            <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All <span class="count">3</span></button>
-            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="JavaScript">JavaScript <span class="count">2</span></button>
-            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="Node.js">Node.js <span class="count">1</span></button>
-            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="HTML & CSS">HTML &amp; CSS <span class="count">3</span></button>
           </div>
         </div>
 
         <div class="proj-grid" id="project-grid">
           <!-- Featured Project: PathBridge AI -->
-          <article class="card featured" data-project="pathbridge" data-tech="HTML,CSS,JavaScript,Node.js,HTML & CSS">
-            <div class="card-visual visual-pathbridge" aria-hidden="true">
-              <div class="mock-window">
-                <div class="mock-dots"><span></span><span></span><span></span><small>pathbridge.local/api/match</small></div>
-                <div class="mock-flow">
-                  <div class="flow-node">Student Profile</div>
-                  <div class="flow-arrow">→</div>
-                  <div class="flow-node accent">Node.js Server</div>
-                  <div class="flow-arrow">→</div>
-                  <div class="flow-node">Matched Roles</div>
-                </div>
-              </div>
-            </div>
+          <article class="card featured">
             <div class="card-body">
-              <div class="card-meta">
-                <span class="tag">Student opportunity platform · Hackathon project</span>
-                <span class="featured-pill">Featured</span>
-              </div>
               <h3>PathBridge AI</h3>
               <p>A platform that helps students find opportunities that fit them. Built with a responsive web front end backed by a Node.js server—teaching me how client requests talk to backend routes and return dynamic data.</p>
-              <div class="card-footer">
-                <ul class="chips">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                  <li>Node.js</li>
-                </ul>
-                <button type="button" class="inspect-cta" aria-label="Inspect PathBridge AI case study">Inspect build →</button>
-              </div>
             </div>
           </article>
 
           <!-- Bean & Bloom -->
-          <article class="card" data-project="beanbloom" data-tech="HTML,CSS,HTML & CSS">
-            <div class="card-visual visual-coffee" aria-hidden="true">
-              <div class="mock-window">
-                <div class="mock-dots"><span></span><span></span><span></span><small>bean-and-bloom/menu</small></div>
-                <div class="mock-pages">
-                  <span>Home</span>
-                  <span class="on">Menu</span>
-                  <span>Booking</span>
-                  <span>Login</span>
-                </div>
-              </div>
-            </div>
+          <article class="card">
             <div class="card-body">
-              <div class="card-meta">
-                <span class="tag">Multi-page coffee shop website</span>
-              </div>
               <h3>Bean &amp; Bloom</h3>
               <p>A multi-page website for a coffee shop featuring a curated menu, table booking interface, contact page, and login page—all unified under one consistent visual system.</p>
-              <div class="card-footer">
-                <ul class="chips">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                </ul>
-                <button type="button" class="inspect-cta" aria-label="Inspect Bean and Bloom case study">Inspect build →</button>
-              </div>
             </div>
           </article>
 
           <!-- Human Firewall -->
-          <article class="card" data-project="firewall" data-tech="HTML,CSS,JavaScript,HTML & CSS">
-            <div class="card-visual visual-security" aria-hidden="true">
-              <div class="mock-window">
-                <div class="mock-dots"><span></span><span></span><span></span><small>human-firewall.game</small></div>
-                <div class="mock-shield">
-                  <span class="shield-badge">THREAT CHECK</span>
-                  <code>[?] Verify sender domain</code>
-                </div>
-              </div>
-            </div>
+          <article class="card">
             <div class="card-body">
-              <div class="card-meta">
-                <span class="tag">Cybersecurity awareness browser game</span>
-              </div>
               <h3>Human Firewall</h3>
               <p>An interactive browser game that teaches players to spot common online threats like phishing and weak security habits by making real-time choices instead of reading static rules.</p>
-              <div class="card-footer">
-                <ul class="chips">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                </ul>
-                <button type="button" class="inspect-cta" aria-label="Play Human Firewall mini-demo">Play mini-demo →</button>
-              </div>
             </div>
           </article>
-        </div>
-      </section>
 
-      <!-- Interactive Terminal Section -->
-      <section id="terminal" class="section-block reveal">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">04 / INTERACTIVE CONSOLE</p>
-            <h2>Developer Terminal</h2>
-            <p class="section-sub">Prefer the command line? Query my portfolio directly. Try clicking a quick command or typing <code>help</code>.</p>
-          </div>
-        </div>
-
-        <div class="terminal-shell" role="region" aria-label="Interactive portfolio terminal">
-          <div class="terminal-topbar">
-            <div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="terminal-title">aaquib@pune:~/portfolio — bash</span>
-            <button type="button" id="term-clear" class="term-action">Clear</button>
-          </div>
-
-          <div class="terminal-quick" aria-label="Quick terminal commands">
-            <button type="button" class="quick-cmd" data-cmd="whoami">whoami</button>
-            <button type="button" class="quick-cmd" data-cmd="projects">projects</button>
-            <button type="button" class="quick-cmd" data-cmd="skills">skills</button>
-            <button type="button" class="quick-cmd" data-cmd="education">education</button>
-            <button type="button" class="quick-cmd" data-cmd="contact">contact</button>
-            <button type="button" class="quick-cmd" data-cmd="help">help</button>
-          </div>
-
-          <div id="terminal-output" class="terminal-output" aria-live="polite">
-            <div class="term-line muted">Welcome to Aaquib's interactive portfolio shell. Type <code>help</code> to list available commands.</div>
-          </div>
-
-          <form id="terminal-form" class="terminal-input-row" autocomplete="off">
-            <label class="sr-only" for="terminal-input">Enter a terminal command</label>
-            <span class="prompt" aria-hidden="true">aaquib@portfolio:~$</span>
-            <input id="terminal-input" type="text" placeholder="Type a command (e.g. projects, whoami, help)..." spellcheck="false">
-            <button type="submit" class="term-run">Run</button>
-          </form>
+          <!-- LedgerFlow Expense Tracker -->
+          <article class="card">
+            <div class="card-body">
+              <h3>LedgerFlow Expense Tracker</h3>
+              <p>A modular JavaScript expense tracker with validated forms, Local Storage persistence, category-wise analytics, live currency conversion via Fetch, and REST API sync.</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -474,7 +271,7 @@
         <h2 id="contact-heading">Let’s connect</h2>
         <div class="contact-grid">
           <div class="contact-links">
-            <p class="lede-small">Looking for a motivated first-year developer for an internship, hackathon team, or web build? Reach out via the form or connect directly below.</p>
+            <p class="lede-small">Looking for a motivated first-year developer for an internship, hackathon team, or web build? Connect directly below.</p>
 
             <div class="link-cards">
               <div class="link-card">
@@ -496,45 +293,6 @@
 
             <p class="muted location-line">Based in Pune, India · First-year BCA Student · Open to learning &amp; collaborations</p>
           </div>
-
-          <!-- Contact Form -->
-          <form id="message-composer" class="composer-card" novalidate aria-label="Contact form">
-            <h3>Send a message</h3>
-            <p class="muted">Fill out the form below to format and copy an intro message ready for LinkedIn or your outreach channel.</p>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="sender-name">Your name <span aria-hidden="true">*</span></label>
-                <input id="sender-name" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required>
-              </div>
-              <div class="field">
-                <label for="sender-email">Email address <span aria-hidden="true">*</span></label>
-                <input id="sender-email" name="email" type="email" autocomplete="email" placeholder="e.g. priya@company.com" required>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="sender-topic">Inquiry type</label>
-              <select id="sender-topic" name="topic">
-                <option value="Recruiter / Internship opportunity">Recruiter / Internship opportunity</option>
-                <option value="Client / Freelance web project">Client / Freelance web project</option>
-                <option value="Project collaboration">Project collaboration</option>
-                <option value="Hackathon team">Hackathon team</option>
-                <option value="Just saying hello">Just saying hello</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="sender-note">Message <span aria-hidden="true">*</span></label>
-              <textarea id="sender-note" name="note" rows="4" placeholder="Share role details, project scope, or what you'd like to collaborate on..." required minlength="10"></textarea>
-            </div>
-
-            <div class="composer-actions">
-              <button type="submit" class="btn main">Send &amp; copy message</button>
-              <a class="btn" href="https://www.linkedin.com/in/AaquibShaikh22" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
-            </div>
-            <p id="composer-feedback" class="composer-feedback" aria-live="polite"></p>
-          </form>
         </div>
       </section>
     </div>
@@ -544,7 +302,7 @@
     <div class="wrap">
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> Aaquib Shaikh · Built with HTML, CSS &amp; JavaScript</span>
-        <span class="muted">Press <kbd id="footer-kbd">Ctrl K</kbd> anytime to navigate</span>
+        <span class="muted">Pune, India</span>
       </div>
     </div>
   </footer>
@@ -564,21 +322,6 @@
       </div>
 
       <div id="modal-body" class="modal-body"></div>
-    </div>
-  </dialog>
-
-  <!-- Command Palette Dialog (Ctrl+K / Cmd+K) -->
-  <dialog id="cmd-modal" class="cmd-dialog" aria-label="Command palette">
-    <div class="cmd-box">
-      <div class="cmd-input-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input id="cmd-input" type="text" placeholder="Type a command or search sections, projects, actions..." autocomplete="off" spellcheck="false">
-        <kbd>ESC</kbd>
-      </div>
-      <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available commands"></ul>
     </div>
   </dialog>
 

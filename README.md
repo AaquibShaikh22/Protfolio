@@ -1,21 +1,19 @@
 # Aaquib Shaikh — Software Engineering Portfolio
 
 A responsive personal portfolio showcasing my projects, technical skills, learning path, and education. The site is built with semantic HTML, modern CSS, and vanilla JavaScript without a framework or build step.
- 
+
 **Live repository:** [AaquibShaikh22](https://github.com/AaquibShaikh22)
 
 ## Features
 
-- Responsive, accessible single-page layout (`Home`, `About Me`, `Skills`, `Projects`, `Terminal`, and `Contact`)
-- Semantic HTML5 structure, responsive snapshot table, and validated contact form
+- Responsive, accessible single-page layout (`Home`, `About Me`, `Skills`, `Projects`, and `Contact`)
+- Semantic HTML5 structure and direct professional contact links
 - Automatic light/dark theme with manual theme switching
 - Sticky navigation and active-section highlighting
 - Scroll progress indicator and back-to-top control
 - Project filtering by technology
 - Interactive project case-study dialogs and demos
 - Skill-to-project cross-referencing
-- Interactive developer terminal
-- Command palette with `Ctrl/Cmd + K`
 - Mobile navigation menu
 - Reduced-motion support
 
@@ -24,6 +22,7 @@ A responsive personal portfolio showcasing my projects, technical skills, learni
 - **PathBridge AI** — A student opportunity platform using HTML, CSS, JavaScript, and Node.js.
 - **Bean & Bloom** — A multi-page coffee shop website built with HTML and CSS.
 - **Human Firewall** — A browser-based cybersecurity awareness game built with HTML, CSS, and JavaScript.
+- **LedgerFlow Expense Tracker** — An interactive daily expense tracker built with modular JavaScript, form validation, Local Storage, Fetch API integration, and an optional Node.js REST server (`expense-tracker/`).
 
 ## Built With
 
@@ -43,7 +42,8 @@ site/
 |-- script.js        # Interactions and dynamic UI behavior
 |-- portrait.jpg     # Portfolio portrait
 |-- bg-backdrop.jpg  # Background image
-`-- README.md        # Project documentation
+|-- README.md        # Project documentation
+`-- expense-tracker/ # Interactive Expense Tracker app (HTML, CSS, ES Modules, Node.js REST API)
 ```
 
 ## Run Locally
@@ -76,7 +76,7 @@ For GitHub Pages:
 
 - Update page content in `index.html`.
 - Update colors, typography, layout, and theme variables near the top of `style.css`.
-- Update project data, terminal commands, filters, and UI behavior in `script.js`.
+- Update project data, filters, and UI behavior in `script.js`.
 - Replace `portrait.jpg` or `bg-backdrop.jpg` with new images using the same filenames, or update their paths in the HTML and CSS.
 
 ## Accessibility
